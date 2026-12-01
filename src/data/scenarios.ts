@@ -5,8 +5,9 @@ export interface Scenario {
   difficulty: Difficulty;
   situation: string;
   choices: string[];
-  correctIndex: number; // which choice is right (0 = first)
+  correctIndex: number;
   explanation: string;
+  video?: { youtubeId: string; start: number; end: number };
 }
 
 export const scenarios: Scenario[] = [

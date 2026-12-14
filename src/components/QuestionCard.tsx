@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Scenario } from '../data/scenarios';
+import Court from './Court';
 
 interface QuestionCardProps {
   scenario: Scenario;
@@ -15,6 +16,10 @@ export default function QuestionCard({ scenario, onAnswer, onNext }: QuestionCar
   return (
     <div className="card">
       <p className="difficulty">{scenario.difficulty.toUpperCase()}</p>
+      <Court>
+        <circle cx="25" cy="19" r="1" fill="#1d4ed8" />
+        <circle cx="25" cy="17" r="1" fill="#d21900" />
+      </Court>
       <p className="situation">{scenario.situation}</p>
 
       <div className="choices">

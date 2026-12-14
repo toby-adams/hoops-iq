@@ -3,10 +3,11 @@ import type { Scenario } from '../data/scenarios';
 
 interface QuestionCardProps {
   scenario: Scenario;
+  onAnswer: (isCorrect: boolean) => void;
   onNext: () => void;
 }
 
-export default function QuestionCard({ scenario, onNext }: QuestionCardProps) {
+export default function QuestionCard({ scenario, onAnswer, onNext }: QuestionCardProps) {
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
   const isCorrect = selected === scenario.correctIndex;
@@ -27,7 +28,10 @@ export default function QuestionCard({ scenario, onNext }: QuestionCardProps) {
               key={choice}
               className={className}
               disabled={answered}
-              onClick={() => setSelected(i)}
+              onClick={() => {
+                setSelected(i);
+                onAnswer(i === scenario.correctIndex);
+              }}
             >
               {choice}
             </button>

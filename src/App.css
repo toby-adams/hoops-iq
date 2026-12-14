@@ -10,3 +10,7 @@
 .choice.wrong { border-color: #d64545; background: rgba(214, 69, 69, 0.15); }
 .feedback { margin-top: 1.25rem; }
 .next { margin-top: 0.5rem; padding: 0.7rem 1.2rem; border-radius: 8px; border: none; background: #f28c28; color: #111; font-weight: bold; cursor: pointer; }
+.scoreboard { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1rem; }
+.stat { border: 1px solid #444; border-radius: 8px; padding: 0.6rem; text-align: center; }
+.stat span { display: block; font-size: 0.75rem; color: #888; text-transform: uppercase; }
+.stat strong { font-size: 1.2rem; }
